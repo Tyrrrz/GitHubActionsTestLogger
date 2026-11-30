@@ -29,8 +29,9 @@ It lists failed tests in job annotations, highlights them in code diffs, and pro
 
 ## Screenshots
 
-![annotations](.assets/annotations.png)
-![summary](.assets/summary.png)
+| Annotations | Summary |
+| :---: | :---: |
+| ![Annotations](.assets/annotations.png) | ![Summary](.assets/summary.png) |
 
 ## Usage
 
