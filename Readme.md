@@ -108,12 +108,6 @@ jobs:
 > The extension has a peer dependency on the [`Microsoft.NET.Test.Sdk`](https://nuget.org/packages/Microsoft.NET.Test.Sdk) package when used in this mode.
 > It is **highly recommended** to install the latest version of this package in your test project to ensure compatibility.
 
-> [!IMPORTANT]
-> If you are using **.NET SDK v2.2 or lower**, you need to [set the `<CopyLocalLockFileAssemblies>` property to `true` in your test project](https://github.com/Tyrrrz/GitHubActionsTestLogger/issues/5#issuecomment-648431667).
-
-> [!NOTE]
-> When used with **VSTest**, the package reference to `GitHubActionsTestLogger` can be marked as private by adding `PrivateAssets="all"` to the package reference.
-
 #### Collecting source information
 
 **GitHub Actions Test Logger** can leverage source information to link reported test results to the locations in the source code where the corresponding tests are defined.
