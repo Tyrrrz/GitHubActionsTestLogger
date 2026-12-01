@@ -76,8 +76,7 @@ internal class MtpLogger : IDataConsumer, ITestSessionLifetimeHandler
             );
         }
 
-        var state =
-            message.TestNode.Properties.SingleOrDefault<TestNodeStateProperty>()
+        var state = message.TestNode.Properties.SingleOrDefault<TestNodeStateProperty>()
             ?? throw new InvalidOperationException("Test node state property is missing.");
 
         // Only consider updates related to tests that have concluded in some final state

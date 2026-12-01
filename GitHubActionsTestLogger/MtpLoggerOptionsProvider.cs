@@ -126,21 +126,21 @@ internal partial class MtpLoggerOptionsProvider
 
         return new TestReportingOptions
         {
-            AnnotationTitleFormat =
-                commandLineOptions.GetOptionArgumentOrDefault(AnnotationsTitleFormatOption.Name)
-                ?? TestReportingOptions.Default.AnnotationTitleFormat,
-            AnnotationMessageFormat =
-                commandLineOptions.GetOptionArgumentOrDefault(AnnotationsMessageFormatOption.Name)
-                ?? TestReportingOptions.Default.AnnotationMessageFormat,
-            SummaryAllowEmpty =
-                commandLineOptions.GetOptionSwitchValue(SummaryAllowEmptyOption.Name)
-                ?? TestReportingOptions.Default.SummaryAllowEmpty,
-            SummaryIncludePassedTests =
-                commandLineOptions.GetOptionSwitchValue(SummaryIncludePassedTestsOption.Name)
-                ?? TestReportingOptions.Default.SummaryIncludePassedTests,
-            SummaryIncludeSkippedTests =
-                commandLineOptions.GetOptionSwitchValue(SummaryIncludeSkippedTestsOption.Name)
-                ?? TestReportingOptions.Default.SummaryIncludeSkippedTests,
+            AnnotationTitleFormat = commandLineOptions.GetOptionArgumentOrDefault(
+                AnnotationsTitleFormatOption.Name
+            ) ?? TestReportingOptions.Default.AnnotationTitleFormat,
+            AnnotationMessageFormat = commandLineOptions.GetOptionArgumentOrDefault(
+                AnnotationsMessageFormatOption.Name
+            ) ?? TestReportingOptions.Default.AnnotationMessageFormat,
+            SummaryAllowEmpty = commandLineOptions.GetOptionSwitchValue(
+                SummaryAllowEmptyOption.Name
+            ) ?? TestReportingOptions.Default.SummaryAllowEmpty,
+            SummaryIncludePassedTests = commandLineOptions.GetOptionSwitchValue(
+                SummaryIncludePassedTestsOption.Name
+            ) ?? TestReportingOptions.Default.SummaryIncludePassedTests,
+            SummaryIncludeSkippedTests = commandLineOptions.GetOptionSwitchValue(
+                SummaryIncludeSkippedTestsOption.Name
+            ) ?? TestReportingOptions.Default.SummaryIncludeSkippedTests,
         };
     }
 }

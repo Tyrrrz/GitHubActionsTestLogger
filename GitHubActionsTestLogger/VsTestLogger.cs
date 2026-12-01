@@ -50,20 +50,21 @@ public class VsTestLogger : ITestLoggerWithParameters
     {
         var options = new TestReportingOptions
         {
-            AnnotationTitleFormat =
-                parameters.GetValueOrDefault("annotations-title")
+            AnnotationTitleFormat = parameters.GetValueOrDefault("annotations-title")
                 ?? TestReportingOptions.Default.AnnotationTitleFormat,
-            AnnotationMessageFormat =
-                parameters.GetValueOrDefault("annotations-message")
+            AnnotationMessageFormat = parameters.GetValueOrDefault("annotations-message")
                 ?? TestReportingOptions.Default.AnnotationMessageFormat,
-            SummaryAllowEmpty =
-                parameters.GetValueOrDefault("summary-allow-empty")?.Pipe(bool.Parse)
+            SummaryAllowEmpty = parameters
+                .GetValueOrDefault("summary-allow-empty")
+                ?.Pipe(bool.Parse)
                 ?? TestReportingOptions.Default.SummaryAllowEmpty,
-            SummaryIncludePassedTests =
-                parameters.GetValueOrDefault("summary-include-passed")?.Pipe(bool.Parse)
+            SummaryIncludePassedTests = parameters
+                .GetValueOrDefault("summary-include-passed")
+                ?.Pipe(bool.Parse)
                 ?? TestReportingOptions.Default.SummaryIncludePassedTests,
-            SummaryIncludeSkippedTests =
-                parameters.GetValueOrDefault("summary-include-skipped")?.Pipe(bool.Parse)
+            SummaryIncludeSkippedTests = parameters
+                .GetValueOrDefault("summary-include-skipped")
+                ?.Pipe(bool.Parse)
                 ?? TestReportingOptions.Default.SummaryIncludeSkippedTests,
         };
 
