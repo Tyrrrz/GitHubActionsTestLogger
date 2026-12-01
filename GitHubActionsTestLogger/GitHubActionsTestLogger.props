@@ -1,4 +1,9 @@
 <Project>
+  <PropertyGroup>
+    <!-- This is required for VSTest integration and is largely harmless for MTP -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
   <ItemGroup>
     <!-- Auto-register the MTP extension in consuming projects -->
     <TestingPlatformBuilderHook Include="708E03CB-DB8B-4A7B-98A0-477BADDFEFBE" Visible="false">
