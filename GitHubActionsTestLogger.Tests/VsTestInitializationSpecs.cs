@@ -1,13 +1,12 @@
 using System.Collections.Generic;
 using System.IO;
 using GitHubActionsTestLogger.Tests.VsTest;
-using Xunit;
 
 namespace GitHubActionsTestLogger.Tests;
 
 public class VsTestInitializationSpecs
 {
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_with_the_default_configuration()
     {
         // Arrange
@@ -21,7 +20,7 @@ public class VsTestInitializationSpecs
         // accessing internal members of the logger.
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_with_an_empty_configuration()
     {
         // Arrange

@@ -3,19 +3,16 @@ using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using GitHubActionsTestLogger.Tests.Utils.Extensions;
 using GitHubActionsTestLogger.Tests.VsTest;
 using PowerKit;
 using PowerKit.Extensions;
-using Xunit;
-using Xunit.Abstractions;
 using TestOutcome = Microsoft.VisualStudio.TestPlatform.ObjectModel.TestOutcome;
 
 namespace GitHubActionsTestLogger.Tests;
 
-public class VsTestSummarySpecs(ITestOutputHelper testOutput)
+public class VsTestSummarySpecs
 {
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_a_summary_that_includes_the_test_suite_name()
     {
         // Arrange
@@ -39,10 +36,10 @@ public class VsTestSummarySpecs(ITestOutputHelper testOutput)
 
         output.Should().Contain("TestProject");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_a_summary_that_includes_the_list_of_failed_tests()
     {
         // Arrange
@@ -95,10 +92,10 @@ public class VsTestSummarySpecs(ITestOutputHelper testOutput)
         output.Should().Contain("Test3");
         output.Should().Contain("ErrorMessage3");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_a_summary_that_includes_the_list_of_passed_tests()
     {
         // Arrange
@@ -147,10 +144,10 @@ public class VsTestSummarySpecs(ITestOutputHelper testOutput)
         output.Should().Contain("Test3");
         output.Should().Contain("Test4");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_a_summary_that_does_not_include_the_list_of_passed_tests()
     {
         // Arrange
@@ -199,10 +196,10 @@ public class VsTestSummarySpecs(ITestOutputHelper testOutput)
         output.Should().NotContain("Test3");
         output.Should().Contain("Test4");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_a_summary_that_includes_the_list_of_skipped_tests()
     {
         // Arrange
@@ -251,10 +248,10 @@ public class VsTestSummarySpecs(ITestOutputHelper testOutput)
         output.Should().Contain("Test3");
         output.Should().Contain("Test4");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_a_summary_that_does_not_include_the_list_of_skipped_tests()
     {
         // Arrange
@@ -303,10 +300,10 @@ public class VsTestSummarySpecs(ITestOutputHelper testOutput)
         output.Should().NotContain("Test3");
         output.Should().Contain("Test4");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_a_summary_that_includes_empty_test_runs()
     {
         // Arrange
@@ -329,10 +326,10 @@ public class VsTestSummarySpecs(ITestOutputHelper testOutput)
         var output = summaryWriter.ToString().Trim();
         output.Should().Contain("⚪️");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_a_summary_that_does_not_include_empty_test_runs()
     {
         // Arrange
@@ -355,10 +352,10 @@ public class VsTestSummarySpecs(ITestOutputHelper testOutput)
         var output = summaryWriter.ToString().Trim();
         output.Should().BeNullOrEmpty();
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_try_to_use_the_logger_to_produce_a_summary_when_the_output_file_is_nearly_full_and_get_a_truncated_summary()
     {
         // Arrange
@@ -427,13 +424,13 @@ public class VsTestSummarySpecs(ITestOutputHelper testOutput)
         commandOutput.Should().ContainAll("::warning", "truncated");
         summaryOutput.Should().NotBeNullOrWhiteSpace();
 
-        testOutput.WriteLine("Command output:");
-        testOutput.WriteLine(commandOutput);
-        testOutput.WriteLine("Summary output:");
-        testOutput.WriteLine(summaryOutput);
+        TestContext.Current.OutputWriter.WriteLine("Command output:");
+        TestContext.Current.OutputWriter.WriteLine(commandOutput);
+        TestContext.Current.OutputWriter.WriteLine("Summary output:");
+        TestContext.Current.OutputWriter.WriteLine(summaryOutput);
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_try_to_use_the_logger_to_produce_a_summary_when_the_output_file_is_nearly_full_and_content_contains_non_ascii_characters_and_get_a_truncated_summary_within_the_size_limit()
     {
         // Arrange
@@ -489,8 +486,8 @@ public class VsTestSummarySpecs(ITestOutputHelper testOutput)
         commandOutput.Should().ContainAll("::warning", "truncated");
         summaryFileSize.Should().BeLessThanOrEqualTo(1024 * 1024);
 
-        testOutput.WriteLine($"Summary file size: {summaryFileSize}");
-        testOutput.WriteLine("Command output:");
-        testOutput.WriteLine(commandOutput);
+        TestContext.Current.OutputWriter.WriteLine($"Summary file size: {summaryFileSize}");
+        TestContext.Current.OutputWriter.WriteLine("Command output:");
+        TestContext.Current.OutputWriter.WriteLine(commandOutput);
     }
 }

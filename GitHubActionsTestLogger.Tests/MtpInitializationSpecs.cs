@@ -2,13 +2,12 @@ using System.Threading.Tasks;
 using GitHubActionsTestLogger.Tests.Mtp;
 using Microsoft.Testing.Platform.Builder;
 using PowerKit;
-using Xunit;
 
 namespace GitHubActionsTestLogger.Tests;
 
 public class MtpInitializationSpecs
 {
-    [Fact]
+    [Test]
     public async Task I_can_use_the_logger_with_the_default_configuration()
     {
         // Arrange
