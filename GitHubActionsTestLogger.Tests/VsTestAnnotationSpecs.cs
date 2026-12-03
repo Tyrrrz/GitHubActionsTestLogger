@@ -2,15 +2,13 @@ using System.Collections.Generic;
 using System.IO;
 using AwesomeAssertions;
 using GitHubActionsTestLogger.Tests.VsTest;
-using Xunit;
-using Xunit.Abstractions;
 using TestOutcome = Microsoft.VisualStudio.TestPlatform.ObjectModel.TestOutcome;
 
 namespace GitHubActionsTestLogger.Tests;
 
-public class VsTestAnnotationSpecs(ITestOutputHelper testOutput)
+public class VsTestAnnotationSpecs
 {
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_annotations_for_failed_tests()
     {
         // Arrange
@@ -42,10 +40,10 @@ public class VsTestAnnotationSpecs(ITestOutputHelper testOutput)
         output.Should().NotContain("Test2");
         output.Should().NotContain("Test3");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_annotations_that_include_source_information_extracted_from_exceptions()
     {
         // Arrange
@@ -89,10 +87,10 @@ public class VsTestAnnotationSpecs(ITestOutputHelper testOutput)
         output.Should().Contain("I can execute a command with buffering and cancel it immediately");
         output.Should().Contain("ErrorMessage");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_annotations_that_include_source_information_extracted_from_async_exceptions()
     {
         // Arrange
@@ -140,10 +138,10 @@ public class VsTestAnnotationSpecs(ITestOutputHelper testOutput)
         output.Should().Contain("SendEnvelopeAsync_ItemRateLimit_DropsItem");
         output.Should().Contain("ErrorMessage");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_annotations_that_include_the_test_name()
     {
         // Arrange
@@ -174,10 +172,10 @@ public class VsTestAnnotationSpecs(ITestOutputHelper testOutput)
         output.Should().Contain("<Test1>");
         output.Should().Contain("[Test1]");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_annotations_that_include_the_error_message()
     {
         // Arrange
@@ -212,10 +210,10 @@ public class VsTestAnnotationSpecs(ITestOutputHelper testOutput)
         output.Should().Contain("<Test1: ErrorMessage>");
         output.Should().Contain("[Test1: ErrorMessage]");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_annotations_that_include_the_error_stacktrace()
     {
         // Arrange
@@ -250,10 +248,10 @@ public class VsTestAnnotationSpecs(ITestOutputHelper testOutput)
         output.Should().Contain("<Test1: ErrorStackTrace>");
         output.Should().Contain("[Test1: ErrorStackTrace]");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_annotations_that_include_the_target_framework_version()
     {
         // Arrange
@@ -286,10 +284,10 @@ public class VsTestAnnotationSpecs(ITestOutputHelper testOutput)
         output.Should().Contain("<Test1 (FakeTargetFramework)>");
         output.Should().Contain("[Test1 (FakeTargetFramework)]");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 
-    [Fact]
+    [Test]
     public void I_can_use_the_logger_to_produce_annotations_that_include_line_breaks()
     {
         // Arrange
@@ -315,6 +313,6 @@ public class VsTestAnnotationSpecs(ITestOutputHelper testOutput)
 
         output.Should().Contain("foo%0Abar");
 
-        testOutput.WriteLine(output);
+        TestContext.Current.OutputWriter.WriteLine(output);
     }
 }

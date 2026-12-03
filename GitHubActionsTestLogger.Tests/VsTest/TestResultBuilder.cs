@@ -1,5 +1,6 @@
 using System;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel;
+using TestResult = Microsoft.VisualStudio.TestPlatform.ObjectModel.TestResult;
 
 namespace GitHubActionsTestLogger.Tests.VsTest;
 
